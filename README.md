@@ -14,7 +14,7 @@ Built to unify standalone neural blocks into a complete processor-centric semico
 | Metric | Measured Result | Verification / Tooling |
 | :--- | :--- | :--- |
 | **Functional Equivalence** | **Bit-Exact Match (`7040 == 7040`)** | Cycle-accurate Verilator C++ (`sim_soc.cpp`) |
-| **Hardware Acceleration** | **[X.XXx] Speedup** (`1,964` HW NPU cycles vs. pure RV32IM SW) | Hardware `rdcycle` CSR telemetry |
+| **Hardware Acceleration** | **4.63x Speedup** (`1,964` HW NPU cycles vs. `9,088` RV32IM SW cycles) | Hardware `rdcycle` CSR telemetry |
 | **Thermal DVFS Arbiter** | **0 ms >85°C Violations** (`0` @ 65°C → `1` @ 92°C) | Hardware comparator & MMIO status register |
 | **NPU + Thermal Area** | **5,878 Logic Cells (31.3%)** | Yosys 0.33 gate-level synthesis |
 | **RISC-V CPU Core Area** | **12,887 Logic Cells (68.7%)** | Yosys 0.33 gate-level synthesis |
