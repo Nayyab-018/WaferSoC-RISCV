@@ -25,7 +25,7 @@ clock_mhz = st.sidebar.slider("SoC Clock Frequency (MHz)", 50, 250, 100, step=10
 die_temp = st.sidebar.slider("Simulated Die Temperature (°C)", 30, 110, 65)
 num_windows = st.sidebar.selectbox(
     "Wafer Scan Batch (Windows)",
-,
+    (64, 512, 3844),
     index=0,
     help="3,844 = full 62x62 sliding windows on a 64x64 WM-811K wafer map",
 )
@@ -85,7 +85,7 @@ m4.metric("Total SoC Area (Yosys)", "18,765 Cells", delta="31.3% NPU | 68.7% CPU
 st.divider()
 
 # Left: Live MMIO Register Map | Right: Latency & Area Plots
-left, right = st.columns([1.05, 1.2])
+left, right = st.columns((1.05, 1.2))
 
 with left:
   st.subheader("🗺️ Live Memory-Mapped I/O (MMIO) Register State")
@@ -104,7 +104,7 @@ with left:
   packed_pb = ((bias_val & 0xFFFF) << 16) | (pw_weight & 0xFFFF)
   temp_reg = (thermal_throttle << 8) | (die_temp & 0xFF)
 
-  mmio_df = pd.DataFrame([
+  mmio_df = pd.DataFrame((
       {
           "Address": "0x1000_0000",
           "Register": "NPU_CTRL",
@@ -115,13 +115,13 @@ with left:
           "Address": "0x1000_0004",
           "Register": "NPU_PIXELS",
           "Hex Value": f"0x{packed_p:08X}",
-          "Description": f"4x INT8 Pixels [{p0}, {p1}, {p2}, {p3}]",
+          "Description": f"4x INT8 Pixels ({p0}, {p1}, {p2}, {p3})",
       },
       {
           "Address": "0x1000_0008",
           "Register": "NPU_WEIGHTS",
           "Hex Value": f"0x{packed_w:08X}",
-          "Description": f"4x INT8 Weights [{w0}, {w1}, {w2}, {w3}]",
+          "Description": f"4x INT8 Weights ({w0}, {w1}, {w2}, {w3})",
       },
       {
           "Address": "0x1000_000C",
@@ -141,7 +141,7 @@ with left:
           "Hex Value": f"0x{temp_reg:08X}",
           "Description": f"Temp={die_temp}°C | Throttle={thermal_throttle}",
       },
-  ])
+  ))
   st.dataframe(mmio_df, use_container_width=True, hide_index=True)
 
   st.info(
@@ -153,9 +153,9 @@ with right:
   st.subheader("📊 Execution Latency & Yosys Gate-Level Area")
   fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.5, 4.0), dpi=200)
   bars = ax1.bar(
-      ["RV32IM SW", "WaferSoC NPU"],
-      [sw_cycles, hw_cycles],
-      color=["#4C72B0", "#DD8452"],
+      ("RV32IM SW", "WaferSoC NPU"),
+      (sw_cycles, hw_cycles),
+      color=("#4C72B0", "#DD8452"),
       width=0.5,
       edgecolor="black",
   )
@@ -174,11 +174,12 @@ with right:
     )
   ax1.set_ylim(0, max(sw_cycles, hw_cycles) * 1.18)
 
-  ax2.pie(,
-      labels=["RV32IM CPU\n(12,887 cells)", "NPU + DVFS\n(5,878 cells)"],
+  ax2.pie(
+      (12887, 5878),
+      labels=("RV32IM CPU\n(12,887 cells)", "NPU + DVFS\n(5,878 cells)"),
       autopct="%1.1f%%",
       startangle=140,
-      colors=["#55A868", "#C44E52"],
+      colors=("#55A868", "#C44E52"),
       wedgeprops={"edgecolor": "black"},
       textprops={"fontsize": 8.5, "fontweight": "bold"},
   )
