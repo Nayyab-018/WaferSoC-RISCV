@@ -1,9 +1,5 @@
 # ⚡ WaferSoC-RISCV: End-to-End RISC-V + WaferNet-RTL NPU & Thermal DVFS System-on-Chip
 
-[![Verilog-2001](https://shields.io)]()
-[![RISC-V](https://shields.io)]()
-[![Verification](https://shields.io)]()
-[![Synthesis](https://shields.io)]()
 [![Streamlit App](https://shields.io)]()
 
 **WaferSoC-RISCV** is a synthesizable, full-system hardware–software co-design architecture integrating an **RV32IM RISC-V processor core**, a **memory-mapped `WaferNet-RTL` depthwise-separable neural accelerator**, and an **`EdgeThermal-SoC` closed-loop DVFS thermal monitor** over a 32-bit Memory-Mapped I/O (MMIO) bus.
